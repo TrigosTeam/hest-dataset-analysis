@@ -1,0 +1,39 @@
+# HEST Dataset Analysis Toolkit - Python Dependencies
+# Core data analysis packages
+pandas>=1.3.0
+numpy>=1.21.0
+matplotlib>=3.4.0
+seaborn>=0.11.0
+
+# Jupyter and notebook support
+jupyter>=1.0.0
+notebook>=6.4.0
+ipykernel>=6.0.0
+
+# Data handling and visualization
+plotly>=5.0.0
+bokeh>=2.4.0
+altair>=4.2.0
+
+# Scientific computing
+scipy>=1.7.0
+scikit-learn>=1.0.0
+
+# Data formats
+h5py>=3.6.0
+tables>=3.7.0
+openpyxl>=3.0.0
+
+# HuggingFace datasets (for HEST data access)
+datasets>=2.0.0
+huggingface-hub>=0.10.0
+
+# Utilities
+tqdm>=4.62.0
+click>=8.0.0
+pyyaml>=6.0
+
+# Development and testing
+pytest>=6.2.0
+black>=21.0.0
+flake8>=3.9.0

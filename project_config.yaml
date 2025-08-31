@@ -1,0 +1,113 @@
+# HEST Dataset Analysis Project Configuration
+# This file contains all the configuration parameters for the analysis pipeline
+
+project:
+  name: "HEST Dataset Analysis Toolkit"
+  version: "1.0.0"
+  description: "Comprehensive analysis toolkit for HEST-1k spatial transcriptomics dataset"
+  author: "TrigosTeam"
+  license: "CC BY-NC-SA 4.0"
+
+paths:
+  data:
+    raw: "data/raw"
+    processed: "data/processed"
+    hest_data: "hest_data"
+  
+  analysis:
+    scripts: "analysis/scripts"
+    notebooks: "analysis/notebooks"
+    outputs: "analysis/outputs"
+    figures: "analysis/figures"
+
+  docs: "docs"
+  tutorials: "tutorials"
+
+data:
+  metadata_file: "HEST_metadata_summary_tidy.csv"
+  full_metadata: "HEST_metadata_full.csv"
+  
+  # Sample filtering defaults
+  default_species: ["Homo sapiens", "Mus musculus"]
+  default_technologies: ["Visium", "Xenium", "Spatial Transcriptomics"]
+  default_organs: ["Brain", "Breast", "Skin", "Bowel", "Spinal cord"]
+  default_disease_states: ["Cancer", "Tumor", "Healthy", "Diseased"]
+
+analysis:
+  # Visualization parameters
+  plot_width: 12
+  plot_height: 8
+  plot_dpi: 300
+  plot_format: "png"
+  
+  # Color schemes
+  color_palette: "Set3"
+  species_colors:
+    "Homo sapiens": "#E69F00"
+    "Mus musculus": "#56B4E9"
+  
+  # Technology colors
+  technology_colors:
+    "Visium": "#F0E442"
+    "Xenium": "#0072B2"
+    "Spatial Transcriptomics": "#CC79A7"
+
+output:
+  # File naming conventions
+  figure_prefix: "hest_"
+  output_prefix: "analysis_"
+  
+  # Supported formats
+  figure_formats: ["png", "pdf", "svg"]
+  data_formats: ["csv", "tsv", "json"]
+
+reproducibility:
+  # Random seed for reproducible results
+  random_seed: 42
+  
+  # R and Python version requirements
+  r_version: ">= 4.0.0"
+  python_version: ">= 3.8.0"
+  
+  # Required R packages
+  r_packages:
+    - "tidyverse"
+    - "ggplot2"
+    - "dplyr"
+    - "readr"
+    - "stringr"
+    - "forcats"
+  
+  # Required Python packages
+  python_packages:
+    - "pandas"
+    - "numpy"
+    - "matplotlib"
+    - "seaborn"
+    - "jupyter"
+
+# Analysis workflow parameters
+workflows:
+  metadata_analysis:
+    enabled: true
+    output_dir: "analysis/outputs/metadata"
+    generate_summary: true
+    generate_plots: true
+  
+  visualization:
+    enabled: true
+    output_dir: "analysis/figures"
+    plot_types: ["bar", "heatmap", "distribution"]
+    interactive: false
+  
+  quality_control:
+    enabled: true
+    output_dir: "analysis/outputs/qc"
+    metrics: ["sequencing_depth", "gene_counts", "tissue_coverage"]
+
+# Documentation settings
+documentation:
+  generate_api_docs: false
+  include_examples: true
+  include_tutorials: true
+  citation_format: "bibtex"
